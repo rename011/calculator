@@ -4,7 +4,6 @@
 
 - **Live:** [calculator.karannegi.com](https://calculator.karannegi.com/)
 - **Android APK:** Download `GOD-CALCULATOR-v3.7.0.apk` from **Releases** (or via the top-right button on the web page).
-- **Roadmap:** See [`UPCOMING.md`](UPCOMING.md) for planned converter modules.
 
 ## Controls
 
@@ -40,7 +39,6 @@ calculator/
 ├── index.html
 ├── package.json
 ├── CHANGELOG.md
-├── UPCOMING.md
 ├── README.md
 ├── assets/                 # Favicons and app icons
 ├── dist/output.css         # Compiled Tailwind CSS
