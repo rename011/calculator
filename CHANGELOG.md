@@ -1,5 +1,9 @@
 # Changelog
 
+## [3.7.0] - 2026-12-26
+- feat: add final 4 dedicated 3D unit worlds under `Tools → Units` (12 total): Pressure (`+220Z`, Gauge Chamber Lab), Power & Energy (`+242Z`, Dynamo Core Lab with 1 hr cross-bridge), Fuel Efficiency (`+264Z`, Fuel Telemetry Bay with inverse `L/100km` math), and Angle (`+286Z`, Geometry Studio)
+- chore: expand `sharedGround` for extended `+Z` worlds, mark all Unit converters complete in `UPCOMING.md`, bump `?v=3.7.0` cache-busting links and `sw.js` cache, and sync Android WebView assets (`versionCode 24`)
+
 ## [3.6.1] - 2026-12-25
 - ui: remove sound mute, switch profile, and vibration toggle buttons from the bottom dock while keeping `Copy`, `Card` (`Share Card`), and `Theme`
 - chore: bump `?v=3.6.1` cache-busting links and `sw.js` cache, and sync Android WebView assets (`versionCode 23`)

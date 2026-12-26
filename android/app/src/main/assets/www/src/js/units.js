@@ -1,4 +1,4 @@
-const UNIT_MODES = ['length', 'weight', 'temperature', 'area', 'volume', 'time', 'speed', 'data'];
+const UNIT_MODES = ['length', 'weight', 'temperature', 'area', 'volume', 'time', 'speed', 'data', 'pressure', 'power', 'fuel', 'angle'];
 
 const UNIT_CATEGORIES = {
   length: {
@@ -97,10 +97,48 @@ const UNIT_CATEGORIES = {
       { code: 'TB', name: 'Terabyte', toBase: 1099511627776 },
       { code: 'PB', name: 'Petabyte', toBase: 1125899906842624 }
     ]
+  },
+  pressure: {
+    label: 'PRESSURE',
+    units: [
+      { code: 'Pa',  name: 'Pascal',     toBase: 1 },
+      { code: 'kPa', name: 'Kilopascal', toBase: 1000 },
+      { code: 'bar', name: 'Bar',        toBase: 100000 },
+      { code: 'psi', name: 'PSI',        toBase: 6894.757293168 },
+      { code: 'atm', name: 'Atmosphere', toBase: 101325 }
+    ]
+  },
+  power: {
+    label: 'POWER & ENERGY',
+    units: [
+      { code: 'W',    name: 'Watt',        kind: 'power',  toBase: 1 },
+      { code: 'kW',   name: 'Kilowatt',    kind: 'power',  toBase: 1000 },
+      { code: 'HP',   name: 'Horsepower',  kind: 'power',  toBase: 745.699872 },
+      { code: 'J',    name: 'Joule',       kind: 'energy', toBase: 1 },
+      { code: 'kJ',   name: 'Kilojoule',   kind: 'energy', toBase: 1000 },
+      { code: 'kcal', name: 'Kilocalorie', kind: 'energy', toBase: 4184 },
+      { code: 'kWh',  name: 'Kilowatt-hr', kind: 'energy', toBase: 3600000 }
+    ]
+  },
+  fuel: {
+    label: 'FUEL EFFICIENCY',
+    units: [
+      { code: 'km/L',    name: 'Km per Liter' },
+      { code: 'L/100km', name: 'L per 100 km' },
+      { code: 'mpg',     name: 'US MPG' }
+    ]
+  },
+  angle: {
+    label: 'ANGLE',
+    units: [
+      { code: 'deg',  name: 'Degree',  toBase: 1 },
+      { code: 'rad',  name: 'Radian',  toBase: 180 / Math.PI },
+      { code: 'grad', name: 'Gradian', toBase: 0.9 }
+    ]
   }
 };
 
-const UNIT_STORAGE_KEY = 'god_calc_units_v3';
+const UNIT_STORAGE_KEY = 'god_calc_units_v4';
 
 const unitState = {
   category: 'length',
@@ -112,7 +150,11 @@ const unitState = {
     volume:      { from: 'L',    to: 'ml' },
     time:        { from: 'hr',   to: 'min' },
     speed:       { from: 'km/h', to: 'mph' },
-    data:        { from: 'GB',   to: 'MB' }
+    data:        { from: 'GB',   to: 'MB' },
+    pressure:    { from: 'bar',  to: 'psi' },
+    power:       { from: 'kW',   to: 'HP' },
+    fuel:        { from: 'km/L', to: 'L/100km' },
+    angle:       { from: 'deg',  to: 'rad' }
   }
 };
 
@@ -194,6 +236,30 @@ function getTempCelsius(rawValue, fromCode) {
   return convertTemperature(num, fromCode, '°C');
 }
 
+function convertFuelEfficiency(num, fromCode, toCode) {
+  if (fromCode === toCode) return num;
+  if (num === 0) return 0;
+  let kml = num;
+  if (fromCode === 'L/100km') kml = 100 / num;
+  else if (fromCode === 'mpg') kml = num * 0.425143707;
+
+  if (toCode === 'L/100km') return 100 / kml;
+  if (toCode === 'mpg') return kml / 0.425143707;
+  return kml;
+}
+
+function convertPowerEnergy(num, fromU, toU) {
+  if (fromU.code === toU.code) return num;
+  if (fromU.kind === toU.kind) {
+    return (num * fromU.toBase) / toU.toBase;
+  }
+  // Bridge power <-> energy assuming 1 hour (3600 s).
+  if (fromU.kind === 'power' && toU.kind === 'energy') {
+    return (num * fromU.toBase * 3600) / toU.toBase;
+  }
+  return ((num * fromU.toBase) / 3600) / toU.toBase;
+}
+
 function convertUnitValue(rawValue, cat = unitState.category) {
   const num = parseFloat(rawValue);
   if (!Number.isFinite(num)) return 0;
@@ -201,8 +267,14 @@ function convertUnitValue(rawValue, cat = unitState.category) {
   if (cat === 'temperature') {
     return convertTemperature(num, pair.from, pair.to);
   }
+  if (cat === 'fuel') {
+    return convertFuelEfficiency(num, pair.from, pair.to);
+  }
   const fromU = getUnitMeta(pair.from, cat);
   const toU = getUnitMeta(pair.to, cat);
+  if (cat === 'power') {
+    return convertPowerEnergy(num, fromU, toU);
+  }
   return (num * fromU.toBase) / toU.toBase;
 }
 
@@ -240,6 +312,18 @@ function getUnitRatioText(cat = unitState.category) {
     };
     return formulas[key] || `0 ${pair.from} = ${formatUnitNumber(convertTemperature(0, pair.from, pair.to))} ${pair.to}`;
   }
-  const ratio = getUnitMeta(pair.from, cat).toBase / getUnitMeta(pair.to, cat).toBase;
+  if (cat === 'fuel') {
+    if (pair.from === pair.to) return `1 ${pair.from} = 1 ${pair.to}`;
+    if (pair.from === 'L/100km' || pair.to === 'L/100km') {
+      return `10 ${pair.from} = ${formatUnitNumber(convertFuelEfficiency(10, pair.from, pair.to))} ${pair.to}`;
+    }
+    return `1 ${pair.from} = ${formatUnitNumber(convertFuelEfficiency(1, pair.from, pair.to))} ${pair.to}`;
+  }
+  const fromU = getUnitMeta(pair.from, cat);
+  const toU = getUnitMeta(pair.to, cat);
+  if (cat === 'power' && fromU.kind !== toU.kind) {
+    return `1 ${pair.from} = ${formatUnitNumber(convertPowerEnergy(1, fromU, toU))} ${pair.to} (1 hr)`;
+  }
+  const ratio = fromU.toBase / toU.toBase;
   return `1 ${pair.from} = ${formatUnitNumber(ratio)} ${pair.to}`;
 }

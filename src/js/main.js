@@ -51,7 +51,7 @@ window.addEventListener('DOMContentLoaded', () => {
   let activeMode = 'calc';
   let fxAmount = '100';
   let fxSwapTurns = 0;
-  const unitAmounts = { length: '1', weight: '1', temperature: '25', area: '900', volume: '1', time: '1', speed: '100', data: '1' };
+  const unitAmounts = { length: '1', weight: '1', temperature: '25', area: '900', volume: '1', time: '1', speed: '100', data: '1', pressure: '1', power: '1', fuel: '15', angle: '180' };
   let unitSwapTurns = 0;
   let activeThemeIdx = 0;
   try {
@@ -292,7 +292,11 @@ window.addEventListener('DOMContentLoaded', () => {
     volume:      { icon: '🧪',  label: 'Volume',   pill: 'bg-teal-400 text-stone-950 shadow-sm',    itemActive: 'border-teal-400/70 bg-teal-400/15' },
     time:        { icon: '⏱',   label: 'Time',     pill: 'bg-indigo-400 text-stone-950 shadow-sm',  itemActive: 'border-indigo-400/70 bg-indigo-400/15' },
     speed:       { icon: '⚡',  label: 'Speed',    pill: 'bg-red-400 text-stone-950 shadow-sm',     itemActive: 'border-red-400/70 bg-red-400/15' },
-    data:        { icon: '💾',  label: 'Data',     pill: 'bg-lime-400 text-stone-950 shadow-sm',    itemActive: 'border-lime-400/70 bg-lime-400/15' }
+    data:        { icon: '💾',  label: 'Data',     pill: 'bg-lime-400 text-stone-950 shadow-sm',    itemActive: 'border-lime-400/70 bg-lime-400/15' },
+    pressure:    { icon: '◔',   label: 'Pressure', pill: 'bg-cyan-400 text-stone-950 shadow-sm',    itemActive: 'border-cyan-400/70 bg-cyan-400/15' },
+    power:       { icon: '🔋',  label: 'Power',    pill: 'bg-amber-400 text-stone-950 shadow-sm',   itemActive: 'border-amber-400/70 bg-amber-400/15' },
+    fuel:        { icon: '⛽',  label: 'Fuel',     pill: 'bg-green-400 text-stone-950 shadow-sm',   itemActive: 'border-green-400/70 bg-green-400/15' },
+    angle:       { icon: '∠',   label: 'Angle',    pill: 'bg-fuchsia-400 text-stone-950 shadow-sm', itemActive: 'border-fuchsia-400/70 bg-fuchsia-400/15' }
   };
 
   let toolsMenuOpen = false;
@@ -604,7 +608,8 @@ window.addEventListener('DOMContentLoaded', () => {
       const meta = TOOL_UI[activeMode] || { label: activeMode };
       const accents = {
         length: '#38bdf8', weight: '#facc15', temperature: '#fb923c', area: '#34d399',
-        volume: '#2dd4bf', time: '#818cf8', speed: '#f87171', data: '#a3e635'
+        volume: '#2dd4bf', time: '#818cf8', speed: '#f87171', data: '#a3e635',
+        pressure: '#22d3ee', power: '#fbbf24', fuel: '#4ade80', angle: '#e879f9'
       };
       return {
         slug: activeMode,

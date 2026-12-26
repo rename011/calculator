@@ -1,9 +1,9 @@
-# GOD CALCULATOR (v3.6.1)
+# GOD CALCULATOR (v3.7.0)
 
-3D desk calculator with dedicated 3D worlds for Currency, Birthday/Age, and 8 unit converters (Length, Weight, Temperature, Area, Volume, Time, Speed, Data), built with Three.js and Tailwind CSS. Installable PWA in the browser and Android WebView APK.
+3D desk calculator with dedicated 3D worlds for Currency, Birthday/Age, and 12 unit converters (Length, Weight, Temperature, Area, Volume, Time, Speed, Data, Pressure, Power & Energy, Fuel Efficiency, Angle), built with Three.js and Tailwind CSS. Installable PWA in the browser and Android WebView APK.
 
 - **Live:** [calculator.karannegi.com](https://calculator.karannegi.com/)
-- **Android APK:** Download `GOD-CALCULATOR-v3.6.1.apk` from **Releases** (or via the top-right button on the web page).
+- **Android APK:** Download `GOD-CALCULATOR-v3.7.0.apk` from **Releases** (or via the top-right button on the web page).
 - **Roadmap:** See [`UPCOMING.md`](UPCOMING.md) for planned converter modules.
 
 ## Controls
@@ -18,7 +18,7 @@
 - **Calculator (7 3D scenes along the X-axis):** Classic Studio, Lunar Mission, Zen Koi Pond, Arcade Neon, Toy Brick World, Clockwork Brass, and Alpine Cabin.
 - **Currency Converter (`-22Z`):** Global Mint Vault 3D banking terminal with dual-card LCD, `100 / 500 / 1K / 5K` preset keys, live FX API with 6h cache, and offline fallback for 12 currencies.
 - **Birthday Calculator (`+22Z`):** Starlight Birthday Lounge with full-size 3D display, native DOB picker, and 3D `COPY AGE` button.
-- **8 Dedicated 3D Unit Worlds (`Tools ▾ → Units`, `+44Z` to `+198Z`):**
+- **12 Dedicated 3D Unit Worlds (`Tools ▾ → Units`, `+44Z` to `+286Z`):**
   - **Length (`+44Z`, Drafting Studio):** Blueprint console (`mm` to `nmi`), measuring tapes & rulers.
   - **Weight (`+66Z`, Brass Scale Lab):** Brass console (`mg` to `st`), animated balance scale & weights.
   - **Temperature (`+88Z`, Thermal Climate Lab):** Dual-rail ice/heat console (`°C`, `°F`, `K`), live thermal LCD gauge bar, `±` sign key, thermometer/ice/sun props.
@@ -27,6 +27,10 @@
   - **Time (`+154Z`, Chronometer Studio):** Indigo-gold console (`ms` to `yr`), 3D hourglasses, stopwatch dials & floating time rings.
   - **Speed (`+176Z`, Aero Velocity Lab):** Carbon-crimson console (`m/s`, `km/h`, `mph`, `kn`, `Ma`), 3D speedometers & aero cones.
   - **Data (`+198Z`, Cyber Server Vault):** Obsidian-lime console (`b`, `B`, `KB` to `PB`), 3D server racks, microchips & glowing data cubes.
+  - **Pressure (`+220Z`, Gauge Chamber Lab):** Steel-cyan console (`Pa`, `kPa`, `bar`, `psi`, `atm`), 3D pressure tanks & gauge dials.
+  - **Power & Energy (`+242Z`, Dynamo Core Lab):** Obsidian-amber console (`W`, `kW`, `HP`, `J`, `kJ`, `kcal`, `kWh`), 3D dynamo coils & glowing cores.
+  - **Fuel Efficiency (`+264Z`, Fuel Telemetry Bay):** Slate-emerald console (`km/L`, `L/100km`, `mpg`), 3D fuel canisters & gauges.
+  - **Angle (`+286Z`, Geometry Studio):** Navy-magenta console (`deg`, `rad`, `grad`), 3D protractor arcs & rotating geometric prisms.
 - **Offline-ready:** Bundles Three.js r128 and compiled Tailwind CSS locally.
 
 ## Project Structure

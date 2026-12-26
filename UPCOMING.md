@@ -11,10 +11,10 @@ Master checklist of planned features and 3D worlds. Items get checked off (`[x]`
 - [x] Time (`ms`, `sec`, `min`, `hr`, `day`, `week`, `month`, `year`) — shipped in `v3.5.0`
 - [x] Speed (`m/s`, `km/h`, `mph`, `knot`, `mach`) — shipped in `v3.5.0`
 - [x] Data / Storage (`Bit`, `Byte`, `KB`, `MB`, `GB`, `TB`, `PB`) — shipped in `v3.5.0`
-- [ ] Pressure (`Pa`, `kPa`, `bar`, `psi`, `atm`)
-- [ ] Power & Energy (`W`, `kW`, `HP`, `J`, `kJ`, `kcal`, `kWh`)
-- [ ] Fuel Efficiency (`km/L`, `L/100km`, `mpg`)
-- [ ] Angle (`deg`, `rad`, `grad`)
+- [x] Pressure (`Pa`, `kPa`, `bar`, `psi`, `atm`) — shipped in `v3.7.0`
+- [x] Power & Energy (`W`, `kW`, `HP`, `J`, `kJ`, `kcal`, `kWh`) — shipped in `v3.7.0`
+- [x] Fuel Efficiency (`km/L`, `L/100km`, `mpg`) — shipped in `v3.7.0`
+- [x] Angle (`deg`, `rad`, `grad`) — shipped in `v3.7.0`
 
 ## 2. Finance & Shopping Hub (3D Finance Desk)
 - [ ] Loan / EMI Calculator (Principal, Interest %, Tenure -> Monthly EMI, Total Interest, Total Payable)
